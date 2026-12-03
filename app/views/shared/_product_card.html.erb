@@ -1,0 +1,33 @@
+<div class="group">
+  <%= link_to product_path(product.slug) do %>
+    <div class="aspect-4/5 bg-gray-100 overflow-hidden">
+      <% if product.image.attached? %>
+        <%= image_tag product.image,
+          class: "w-full h-full object-cover
+                  group-hover:scale-105 transition duration-500" %>
+      <% else %>
+        <div class="w-full h-full flex items-center
+                    justify-center text-gray-400">
+          No image
+        </div>
+      <% end %>
+    </div>
+
+    <div class="mt-4">
+      <p class="font-semibold"><%= product.name %></p>
+
+      <p class="text-gray-500 text-sm mt-2">
+        GH₵<%= number_with_precision(
+          product.price, precision: 2
+        ) %>
+      </p>
+    </div>
+  <% end %>
+
+  <%= button_to "Add to cart",
+    cart_add_item_path(product),
+    method: :post,
+    class: "mt-3 w-full border border-black py-3
+            text-sm font-semibold hover:bg-black
+            hover:text-white transition" %>
+</div>
